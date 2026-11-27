@@ -187,7 +187,7 @@ function translate(texts, apiKey, model, callback) {
   const apiKey = String(options.api_key || "").trim();
   const model = String(options.model || "qwen3.7-flash").trim();
   const bilingual = String(options.bilingual === undefined ? "true" : options.bilingual).toLowerCase() !== "false";
-  if (!apiKey) {
+  if (!apiKey || apiKey === "在此粘贴百炼APIKey") {
     log("API Key is not set; keeping the original subtitle");
     finish();
     return;
