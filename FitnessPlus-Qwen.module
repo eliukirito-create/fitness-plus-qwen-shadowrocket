@@ -1,0 +1,14 @@
+#!name=Fitness+ 通义千问中文字幕
+#!desc=将 Apple Fitness+ 英文 WebVTT 实时翻译成简体中文字幕；Qwen 免费额度因账号而异
+#!arguments=api_key:, model:qwen3.7-flash, bilingual:true
+#!arguments-desc=百炼北京地域 API Key；默认 qwen3.7-flash（新人免费额度需符合百炼规则）；bilingual=true 显示英文+中文，false 仅显示中文
+
+[Rule]
+DOMAIN-SUFFIX,media.apple.com,DIRECT
+DOMAIN,dashscope.aliyuncs.com,DIRECT
+
+[Script]
+FitnessPlusQwenVTT = type=http-response,engine=webview,pattern=^https?:\/\/[^\/]*\.media\.apple\.com\/.*\.(?:vtt|webvtt)(?:\?.*)?$,requires-body=true,max-size=65536,timeout=20,script-path=https://raw.githubusercontent.com/eliukirito-create/fitness-plus-qwen-shadowrocket/main/fitness_plus_qwen.js,argument="{\"api_key\":\"{{{api_key}}}\",\"model\":\"{{{model}}}\",\"bilingual\":\"{{{bilingual}}}\"}"
+
+[MITM]
+hostname = %APPEND% media.apple.com, *.media.apple.com
